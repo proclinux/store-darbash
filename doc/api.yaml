@@ -1,0 +1,502 @@
+openapi: 3.0.0
+info:
+  title: 研发需求数据展示接口
+  version: 1.0.0
+  description: >-
+    集合《研发需求数据展示接口》中所有与“stage”阶段相关的枚举值已统一替换为：(wait 未开始 | planned 已计划 | projected
+    已立项 | developing 研发中 | developed 研发完毕 | testing 测试中 | tested 测试完毕 | verified
+    已验收 | released 已发布 | closed 已关闭)。所有相关字段、示例和文档均已更新为新枚举值。
+servers:
+  - url: '{{domain}}'
+paths:
+  /api/story/summary:
+    parameters: [ ]
+    get:
+      summary: 1. 研发需求总数
+      tags: &ref_0 [ ]
+      parameters: [ ]
+      responses:
+        '200':
+          headers:
+            Content-Type:
+              schema:
+                type: string
+              example: application/json
+          description: 模拟数据
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  total:
+                    type: integer
+                    description: 总需求数。例如：120。
+                  completed:
+                    type: integer
+                    description: 已完成的需求数。例如：35。
+                  inProgress:
+                    type: integer
+                    description: 进行中的需求数。例如：65。
+                  notStarted:
+                    type: integer
+                    description: 未开始的需求数。例如：20。
+              example:
+                total: 120
+                completed: 35
+                inProgress: 65
+                notStarted: 20
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                total:
+                  type: integer
+                  description: 总需求数。例如：120。
+                completed:
+                  type: integer
+                  description: 已完成的需求数。例如：35。
+                inProgress:
+                  type: integer
+                  description: 进行中的需求数。例如：65。
+                notStarted:
+                  type: integer
+                  description: 未开始的需求数。例如：20。
+            example:
+              total: 120
+              completed: 35
+              inProgress: 65
+              notStarted: 20
+  /api/story/list:
+    parameters: [ ]
+    get:
+      summary: 2. 研发需求列表
+      tags: *ref_0
+      parameters:
+        - name: page
+          in: query
+          required: false
+          example: '1'
+          schema:
+            type: integer
+            description: 页码，从1开始。例如：1。
+        - name: limit
+          in: query
+          required: false
+          example: '10'
+          schema:
+            type: integer
+            description: 每页条数。例如：10。
+        - name: priority
+          in: query
+          required: false
+          example: '1'
+          schema:
+            type: integer
+            description: 优先级筛选，1-高，2-中，3-低。例如：1。
+      responses:
+        '200':
+          headers:
+            Content-Type:
+              schema:
+                type: string
+              example: application/json
+          description: 模拟数据
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  total:
+                    type: integer
+                    description: 总需求数。例如：50。
+                  page:
+                    type: integer
+                    description: 当前页码。例如：1。
+                  limit:
+                    type: integer
+                    description: 每页条数。例如：10。
+                  data:
+                    type: array
+                    description: 需求列表数据。
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                          description: 需求ID。例如：101。
+                        title:
+                          type: string
+                          description: 需求标题。例如：新用户注册功能优化。
+                        createAt:
+                          type: string
+                          format: style
+                          description: 创建时间，格式为yyyy-MM-dd HH:mm:ss。例如：2024-08-15 12:00:21。
+                        assignee:
+                          type: string
+                          description: 负责人姓名。例如：张三。
+                        priority:
+                          type: string
+                          format: utc-millisec
+                          description: 优先级，1-高，2-中，3-低。例如：1。
+                        stage:
+                          type: string
+                          description: 当前阶段，枚举值：wait（未开始）、planned（已计划）、projected（已立项）、developing（研发中）、developed（研发完毕）、testing（测试中）、tested（测试完毕）、verified（已验收）、released（已发布）、closed（已关闭）。
+                        code:
+                          type: string
+                          description: 需求编码。例如：V.GBS.202507.009。
+              example:
+                total: 50
+                page: 1
+                limit: 10
+                data:
+                  - id: 101
+                    title: 新用户注册功能优化
+                    createAt: '2024-08-15 12:00:21'
+                    assignee: 张三
+                    priority: '1'
+                    stage: developing
+                    code: V.GBS.202507.009
+                  - id: 102
+                    title: 后台管理系统权限配置
+                    createAt: '2024-08-18 12:00:21'
+                    assignee: 李四
+                    priority: '2'
+                    stage: testing
+                    code: V.GBS.202507.009
+                  - id: 103
+                    title: 订单支付流程重构
+                    createAt: '2024-08-20 12:00:21'
+                    assignee: 王五
+                    priority: '1'
+                    stage: developed
+                    code: V.GBS.202507.009
+                  - id: 104
+                    title: 首页商品推荐算法升级
+                    createAt: '2024-08-22 12:00:21'
+                    assignee: 赵六
+                    priority: '3'
+                    stage: planned
+                    code: V.GBS.202507.009
+  /api/story/stage-distribution:
+    parameters: [ ]
+    get:
+      summary: 3. 研发需求阶段分布
+      tags: *ref_0
+      parameters: [ ]
+      responses:
+        '200':
+          headers:
+            Content-Type:
+              schema:
+                type: string
+              example: application/json
+          description: 模拟数据
+          content:
+            application/json:
+              schema:
+                type: array
+                description: 阶段分布列表。
+                items:
+                  type: object
+                  properties:
+                    stage:
+                      type: string
+                      description: 阶段名称，枚举值：wait（未开始）、planned（已计划）、projected（已立项）、developing（研发中）、developed（研发完毕）、testing（测试中）、tested（测试完毕）、verified（已验收）、released（已发布）、closed（已关闭）。
+                    count:
+                      type: integer
+                      description: 该阶段的需求数量。例如：20。
+              example:
+                - stage: wait
+                  count: 20
+                - stage: planned
+                  count: 15
+                - stage: projected
+                  count: 10
+                - stage: developing
+                  count: 25
+                - stage: developed
+                  count: 10
+                - stage: testing
+                  count: 15
+                - stage: tested
+                  count: 5
+                - stage: verified
+                  count: 5
+                - stage: released
+                  count: 25
+                - stage: closed
+                  count: 10
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: array
+              description: 阶段分布请求体。
+              items:
+                type: object
+                properties:
+                  stage:
+                    type: string
+                    description: 阶段名称，枚举值同上。
+                  count:
+                    type: integer
+                    description: 该阶段的需求数量。
+            example:
+              - stage: wait
+                count: 20
+              - stage: planned
+                count: 15
+              - stage: projected
+                count: 10
+              - stage: developing
+                count: 25
+              - stage: developed
+                count: 10
+              - stage: testing
+                count: 15
+              - stage: tested
+                count: 5
+              - stage: verified
+                count: 5
+              - stage: released
+                count: 25
+              - stage: closed
+                count: 10
+  /api/story/trend:
+    parameters: [ ]
+    get:
+      summary: 4. 研发需求新增及完成趋势
+      tags: *ref_0
+      parameters: [ ]
+      responses:
+        '200':
+          headers:
+            Content-Type:
+              schema:
+                type: string
+              example: application/json
+          description: 模拟数据
+          content:
+            application/json:
+              schema:
+                type: array
+                description: 趋势数据列表。
+                items:
+                  type: object
+                  properties:
+                    month:
+                      type: integer
+                      description: 月份，1-12。例如：1。
+                    newStories:
+                      type: integer
+                      description: 新增需求数。例如：15。
+                    completedStories:
+                      type: integer
+                      description: 完成需求数。例如：10。
+              example:
+                - month: 1
+                  newStories: 15
+                  completedStories: 10
+                - month: 2
+                  newStories: 12
+                  completedStories: 8
+                - month: 3
+                  newStories: 18
+                  completedStories: 15
+                - month: 4
+                  newStories: 20
+                  completedStories: 18
+                - month: 5
+                  newStories: 10
+                  completedStories: 12
+                - month: 6
+                  newStories: 25
+                  completedStories: 20
+                - month: 7
+                  newStories: 30
+                  completedStories: 25
+                - month: 8
+                  newStories: 22
+                  completedStories: 18
+                - month: 9
+                  newStories: 28
+                  completedStories: 25
+                - month: 10
+                  newStories: 20
+                  completedStories: 22
+                - month: 11
+                  newStories: 18
+                  completedStories: 20
+                - month: 12
+                  newStories: 15
+                  completedStories: 16
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              description: 趋势请求体。
+              properties:
+                year:
+                  type: integer
+                  description: 年份。例如：2024。
+                data:
+                  type: array
+                  description: 趋势数据。
+                  items:
+                    type: object
+                    properties:
+                      month:
+                        type: integer
+                        description: 月份，1-12。
+                      newStories:
+                        type: integer
+                        description: 新增需求数。
+                      completedStories:
+                        type: integer
+                        description: 完成需求数。
+            example:
+              year: 2024
+              data:
+                - month: 1
+                  newStories: 15
+                  completedStories: 10
+                - month: 2
+                  newStories: 12
+                  completedStories: 8
+                - month: 3
+                  newStories: 18
+                  completedStories: 15
+                - month: 4
+                  newStories: 20
+                  completedStories: 18
+                - month: 5
+                  newStories: 10
+                  completedStories: 12
+                - month: 6
+                  newStories: 25
+                  completedStories: 20
+                - month: 7
+                  newStories: 30
+                  completedStories: 25
+                - month: 8
+                  newStories: 22
+                  completedStories: 18
+                - month: 9
+                  newStories: 28
+                  completedStories: 25
+                - month: 10
+                  newStories: 20
+                  completed_storcompletedStoriesies: 22
+                - month: 11
+                  newStories: 18
+                  completed_stories: 20
+                - month: 12
+                  newStories: 15
+                  completed_stories: 16
+  /api/story/details/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          deprecated: false
+          description: 需求ID，唯一标识。
+    get:
+      summary: 5. 研发需求详情
+      tags: *ref_0
+      parameters: [ ]
+      responses:
+        '200':
+          headers:
+            Content-Type:
+              schema:
+                type: string
+              example: application/json
+          description: 模拟数据
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                    description: 需求ID。例如：883。
+                  code:
+                    type: string
+                    description: 需求编码。例如：V.GBS.202507.009。
+                  product:
+                    type: string
+                    description: 所属产品线。例如：融资担保。
+                  source:
+                    type: string
+                    description: 需求来源。例如：customer（客户）。
+                  title:
+                    type: string
+                    description: 需求标题。例如：新增保费导入模块。
+                  stage:
+                    type: string
+                    description: 当前阶段，枚举值同上。
+                  priority:
+                    type: integer
+                    description: 优先级，1-高，2-中，3-低。
+                  estimate:
+                    type: string
+                    description: 预估工时。例如：0h。
+                  status:
+                    type: string
+                    description: 当前状态。例如：active（激活）。
+                  assignee:
+                    type: string
+                    description: 负责人姓名。例如：汪鹏。
+                  createAt:
+                    type: string
+                    format: style
+                    description: 创建时间，格式为yyyy-MM-dd HH:mm:ss。例如：2025-10-09 09:56:50。
+                  spec:
+                    type: string
+                    description: 需求详细说明，支持HTML格式。
+              example:
+                id: 883
+                code: V.GBS.202507.009
+                product: 融资担保
+                source: customer
+                title: 新增保费导入模块
+                stage: projected
+                priority: 3
+                estimate: 0h
+                status: active
+                assignee: 汪鹏
+                createAt: '2025-10-09 09:56:50'
+                spec: >-
+                  <p>再担保产品方案保费模块增加收费模式（1、传统收费模式；2、差异化收费模式）。差异化收费模式下，增加国担收费费率类别和费率。费率类别为阶梯模式时，配置阶梯费率条件组。<img
+                  src="{4921.png}" alt=""
+                  /></p><p>字段变更：</p><p>1、info_bux_product_premium_element（<span>ReguarProductPremiumElement</span>）保费要素表增加字段：</p><p>&nbsp;@ApiModelProperty("收费模式(1传统收费模式，2差异化收费模式)")<br
+                  />&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; private Integer
+                  chargeModel;<br />@ApiModelProperty("国担费率类别 01固定 02阶梯")<br
+                  />&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; private String
+                  stateRateCategory;<br /><br />&nbsp; &nbsp; &nbsp; &nbsp;
+                  &nbsp; &nbsp; @ApiModelProperty("国担固定费率")<br />&nbsp; &nbsp;
+                  &nbsp; &nbsp; &nbsp; &nbsp; private BigDecimal
+                  stateRate;</p><p>2、info_bux_product_rate_condition（<span>ReguarProductRateCondition</span>）阶梯费率条件组表增加字段：</p><p>&nbsp;
+                  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; // 费率归属(1 再担保，2 国担)<br
+                  />&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; private 0Integer
+                  rateBelong;<br /></p><p><br /></p>
+      requestBody:
+        content:
+          application/json:
+            schema: { }
+            example:
+              id: 883
+              code: 'STORY #883'
+              product: 融资担保
+              source: customer
+              title: 新增保费导入模块
+              stage: projected
+              priority: 3
+              estimate: 0h
+              status: active
+              assignee: 汪鹏
+              createAt: '2025-10-09 09:56:50'
